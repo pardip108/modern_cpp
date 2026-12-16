@@ -1,0 +1,12 @@
+
+Use separate GCC preprocessing, compilation, assembly and linking commands on the corrected source; debug one supplied defect using GDB;
+ document public APIs with Doxygen comments.
+
+
+ This assignment focuses on three important C++ development skills:
+1. Understanding the complete GCC build process.
+2. Debugging defects using GDB.
+3. Documenting public APIs using Doxygen comments.
+
+
+
