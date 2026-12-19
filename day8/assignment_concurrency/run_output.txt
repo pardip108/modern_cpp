@@ -1,0 +1,31 @@
+========================================
+     MODERN C++ CONCURRENCY DEMO
+========================================
+
+[1] RACE CONDITION (UNSAFE EXAMPLE)
+Expected count: 200000
+Observed count: 103426
+Note: this program has a C++ data race; the result is not reliable.
+
+[2] std::mutex (MANUAL LOCK/UNLOCK)
+Final counter: 200000 (expected 200000)
+A mutex protects the critical section from concurrent access.
+
+[3] std::lock_guard (AUTOMATIC LOCKING)
+Final counter: 200000 (expected 200000)
+RAII ensures the mutex is released when the guard leaves scope.
+
+[4] std::unique_lock (DEFERRED + MANUAL UNLOCK)
+Deferred lock acquired; shared value is now 10.
+Thread explicitly unlocked the mutex.
+Deferred lock acquired; shared value is now 30.
+Thread explicitly unlocked the mutex.
+Final shared value: 30 (expected 30)
+
+[5] std::timed_mutex (TIME-LIMITED LOCKING)
+Thread 1 acquired the timed mutex and will hold it for 2 seconds.
+Thread 2 will wait for at most 500 milliseconds.
+Thread 2 timed out: mutex was not available.
+Thread 1 is releasing the timed mutex.
+
+All concurrency demonstrations completed.
